@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10242a"><meta name="description" content="Make a personal ARApp marker from a photo. Choose its purpose, print it at the right size, and import it into ARApp. Your photo stays on your device.">
+  <title>ARApp Marker Maker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310242a'/%3E%3Cpath d='M17 44 29 18h6l12 26h-8l-3-7H27l-3 7Zm13-14h4l-2-6Z' fill='%235dcaf2'/%3E%3C/svg%3E">
+  <style>
+:root{--ink:#10242a;--muted:#53666d;--line:#dbe4e7;--cyan:#5dcaf2;--cyan-soft:#e8f7fd;--paper:#fff;--bg:#f6f8f9;--blue:#006987;--red:#d52e38;--radius:20px;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.43}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #007da5;outline-offset:4px}[hidden]{display:none!important}.site-header,main,footer{max-width:1160px;margin:0 auto}.site-header{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center;font-size:23px;font-weight:750;letter-spacing:-1px}.brand-symbol{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--cyan);font-weight:850;font-size:29px;letter-spacing:-3px;padding-right:3px}.brand-detail{font-size:14px;display:block;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:1px}.privacy-badge{font-size:14px;display:flex;align-items:center;gap:8px;color:var(--muted)}.lock{width:12px;height:10px;background:var(--muted);border-radius:2px;position:relative;margin-top:4px}.lock:before{content:"";position:absolute;border:1.5px solid var(--muted);border-radius:5px;width:8px;height:7px;top:-5px;left:2px}main{padding:0 32px}.intro{padding:56px 0 42px;display:grid;grid-template-columns:1.15fr 1fr;align-items:end;column-gap:60px}.eyebrow{font-size:13px;letter-spacing:1.8px;text-transform:uppercase;font-weight:750;color:var(--blue);margin:0 0 16px;grid-column:1/-1}h1{font-size:64px;line-height:1.04;letter-spacing:-3px;margin:0;font-weight:750}h1 span{color:#0083a7}.intro-copy{font-size:20px;line-height:1.55;color:var(--muted);max-width:420px;margin:0 0 4px}.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}.controls,.preview-card,.export-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}.controls{padding:28px}.section-heading,.preview-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:24px}h2{font-size:23px;line-height:1.2;letter-spacing:-.65px;margin:0;font-weight:730}.section-caption{font-size:13px;color:var(--muted)}.upload-zone{position:relative;border:1.5px dashed #9bbdc8;background:#f8fcfd;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 12px;cursor:pointer;transition:.15s}.upload-zone:hover,.upload-zone:focus-within,.upload-zone.drag-over{background:var(--cyan-soft);border-color:var(--blue)}.upload-zone svg{color:var(--blue);margin-bottom:4px}.upload-zone strong{font-size:17px}.upload-zone span{font-size:14px;color:var(--muted);text-align:center;overflow-wrap:anywhere}.upload-zone input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.input-note{font-size:14px;line-height:1.5;color:var(--muted);margin:10px 0 0}.message{padding:12px 14px;margin:16px 0;background:#fff3e4;border:1px solid #efc58e;border-radius:10px;color:#714000;font-size:14px;line-height:1.5}.message.error{background:#fff0f0;border-color:#efb9bb;color:#942b31}.types{padding:0;border:0;margin:28px 0 22px}.types legend,.field>label{font-size:15px;font-weight:650;margin-bottom:10px;display:block}.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.type-option{position:relative;cursor:pointer}.type-option input{position:absolute;width:1px;height:1px;opacity:0}.type-option>span{border:1px solid var(--line);border-radius:12px;padding:16px 13px;display:flex;flex-direction:column;gap:5px;min-height:85px;transition:.15s}.type-option strong{font-size:16px}.type-option small{font-size:13px;color:var(--muted);line-height:1.3}.type-option input:checked+span{border:2px solid #0086ad;background:var(--cyan-soft);padding:15px 12px}.type-option input:focus-visible+span{outline:3px solid #007da5;outline-offset:3px}.field{margin-top:20px}.field>input,.field>select,.size-input{border:1px solid #bdcbd0;background:white;border-radius:10px;width:100%;min-height:46px;padding:11px 13px;color:var(--ink)}.field>input::placeholder{color:#7d8d93}.field>select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Cpath d='m5 7 5 5 5-5' stroke='%2310242a' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}.optional{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}.adjustments{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}summary{cursor:pointer;font-weight:650;font-size:15px;line-height:1.6;padding-right:20px;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:"";width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;position:absolute;right:3px;top:7px;transform:rotate(45deg)}details[open]>summary:after{transform:rotate(225deg);top:11px}.adjustment-content{padding-top:24px}.slider-label{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-top:15px}.slider-label:first-child{margin-top:0}.slider-label output{color:var(--muted);font-size:13px}input[type=range]{width:100%;accent-color:var(--blue);min-height:32px;margin:5px 0}input[type=range]:disabled{opacity:.45}.text-button{border:0;background:transparent;color:var(--blue);font-weight:650;font-size:14px;padding:7px 0}.size-field{padding-top:12px;border-top:1px solid var(--line)}.size-input{display:flex;align-items:center;padding:0 13px}.size-input input{width:100%;border:0;min-height:44px;outline-offset:0;background:transparent;color:var(--ink)}.size-input span{color:var(--muted);font-size:14px}.preview-column{position:sticky;top:24px}.preview-card{overflow:hidden}.preview-heading{padding:24px 24px 0;margin-bottom:22px}.preview-heading h2{font-size:20px}.size-chip{font-size:13px;font-weight:650;border:1px solid var(--line);border-radius:30px;padding:6px 10px;white-space:nowrap;color:var(--muted)}.preview-stage{padding:24px 36px 32px;background-color:#edf2f4;background-image:linear-gradient(#dfe8ec70 1px,transparent 1px),linear-gradient(90deg,#dfe8ec70 1px,transparent 1px);background-size:20px 20px}.paper{max-width:340px;margin:0 auto;background:#fff;padding:0;aspect-ratio:1;box-shadow:0 10px 26px #10242a16,0 1px 3px #10242a16}canvas{display:block;width:100%;height:100%;aspect-ratio:1}.preview-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;padding:17px 24px}.preview-footer span:first-child{font-weight:650}.preview-footer span:last-child{color:var(--muted);font-size:13px}.preview-note{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 5px 18px}.export-card{padding:24px;margin-top:20px}.export-card h2{font-size:20px;margin-bottom:18px}.primary-button,.secondary-button{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;min-height:50px;font-size:16px;font-weight:650;transition:.15s}.primary-button{width:100%;background:var(--ink);color:white;border:1px solid var(--ink)}.primary-button:hover:not(:disabled){background:#16495b;border-color:#16495b}.download-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.secondary-button{background:white;border:1px solid #bcccd2;color:var(--ink);font-size:14px}.secondary-button:hover:not(:disabled){background:var(--cyan-soft);border-color:#0086ad}.print-tip{font-size:13px;color:var(--muted);line-height:1.55;margin:17px 0 0}.print-tip strong{color:var(--ink)}.export-status{font-size:14px;line-height:1.5;color:#176145;margin-top:12px}.export-status:empty{display:none}.export-status.error{color:#942b31}.how-it-works{padding:64px 0 30px;margin-top:22px}.how-it-works h2{font-size:32px;letter-spacing:-1px}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:30px}.how-grid article{padding-left:18px;border-left:2px solid #a5dcef}.how-kicker{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.8px;text-transform:uppercase}.how-grid h3{font-size:19px;margin:11px 0;letter-spacing:-.35px}.how-grid p{font-size:15px;line-height:1.65;margin:0;color:var(--muted)}.how-grid strong{font-weight:650;color:var(--ink)}.help{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;margin-top:8px}.help summary{font-size:16px}.help-content{max-width:800px;padding:8px 0}.help-content p{font-size:15px;line-height:1.6;color:var(--muted)}.help-content strong{color:var(--ink)}code{background:#e8eef0;padding:1px 4px;border-radius:3px;font-size:.9em;overflow-wrap:anywhere}footer{display:flex;justify-content:space-between;gap:20px;padding:30px 32px 40px;color:var(--muted);font-size:13px}@media(max-width:900px){.intro{column-gap:30px}h1{font-size:52px}.maker{gap:22px}.controls{padding:22px}.section-caption{display:none}.preview-stage{padding:22px}.preview-footer{padding:15px;flex-wrap:wrap}.preview-heading,.export-card{padding:20px}.preview-heading{padding-bottom:0}.download-row{grid-template-columns:1fr}.how-grid{gap:20px}}@media(max-width:680px){.site-header{padding:20px}.privacy-badge{font-size:12px;max-width:135px;line-height:1.4}.brand{font-size:21px}.brand-symbol{width:38px;height:38px;font-size:26px}.brand-detail{font-size:12px}main{padding:0 20px}.intro{padding:34px 0 28px;display:block}h1{font-size:49px;letter-spacing:-2.5px}.eyebrow{font-size:11px;letter-spacing:1.3px;margin-bottom:15px}.intro-copy{font-size:17px;line-height:1.55;margin-top:20px}.maker{grid-template-columns:1fr;gap:22px}.controls{padding:22px}.section-caption{display:block}.preview-column{position:static}.preview-stage{padding:28px}.preview-footer{padding:18px 22px}.preview-heading{padding:22px 22px 0}.download-row{grid-template-columns:1fr 1fr}.how-it-works{padding:38px 0 25px;margin-top:6px}.how-it-works h2{font-size:28px}.how-grid{grid-template-columns:1fr;gap:26px}.help summary{font-size:15px}.help-content p{font-size:14px}footer{padding:25px 20px;flex-direction:column;gap:8px}.section-heading h2{font-size:21px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{body{display:none}}
+
+@media(max-width:1100px){.type-grid{grid-template-columns:1fr}.type-option>span{min-height:0}}
+footer{margin-top:40px;border-top:1px solid var(--line);align-items:center;font-size:15px}.footer-links{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.footer-links a{display:inline-flex;gap:9px;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:11px;font-size:16px;font-weight:650;color:#fff;transition:.15s}.footer-links .linkedin{background:#0a66c2}.footer-links .linkedin:hover{background:#004182}.footer-links .portfolio{background:var(--ink)}.footer-links .portfolio:hover{background:#16495b}.footer-links svg{flex-shrink:0}@media(max-width:680px){footer{align-items:stretch;margin-top:28px}.footer-links{flex-direction:column;align-items:stretch;margin-top:4px}}
+
+</style>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="./" aria-label="ARApp Marker Maker home"><span class="brand-symbol" aria-hidden="true">A</span><span>ARApp<span class="brand-detail">Marker Maker</span></span></a><span class="privacy-badge"><span class="lock" aria-hidden="true"></span>Photos stay on your device</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">A personal reference for your space</p><h1>Create Your Own Marker!</h1><p class="intro-copy">Turn a photo into a Room Origin, User or Front marker. Save it for ARApp, then print it at the right size.</p></section>
+    <div class="maker">
+      <section class="controls" aria-label="Design your marker">
+        <div class="section-heading"><h2>Make it yours</h2><span class="section-caption">No sign-in needed</span></div>
+        <label class="upload-zone" for="photo" id="upload-zone"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M3 16l5-5 6 6 3-3 4 4M17 2v6m-3-3h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><strong id="upload-title">Choose a photo</strong><span id="upload-copy">JPG, PNG or WebP · up to 20 MB</span><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label>
+        <p class="input-note">Use a sharp photo with plenty of detail. Choose a visibly different photo for each marker.</p>
+        <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+        <fieldset class="types"><legend>What will this marker represent?</legend><div class="type-grid">
+          <label class="type-option"><input type="radio" name="type" value="RoomOrigin" checked><span><strong>Room Origin</strong><small>The room’s reference point</small></span></label>
+          <label class="type-option"><input type="radio" name="type" value="User"><span><strong>User</strong><small>The listening position</small></span></label>
+          <label class="type-option"><input type="radio" name="type" value="Front"><span><strong>Front</strong><small>Where the user faces</small></span></label>
+        </div></fieldset>
+        <div class="field"><label for="user-label">Personal label <span class="optional">optional</span></label><input id="user-label" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Leland’s Room"><p class="input-note">Your label is included in the marker file. The printed card always shows its marker type.</p></div>
+        <details class="adjustments"><summary>Adjust crop and print size</summary><div class="adjustment-content">
+          <div class="slider-label"><label for="zoom">Zoom</label><output for="zoom" id="zoom-value">1.00×</output></div><input id="zoom" type="range" min="1" max="3" step="0.01" value="1" disabled>
+          <div class="slider-label"><label for="pan-x">Horizontal position</label><output for="pan-x" id="pan-x-value">Centered</output></div><input id="pan-x" type="range" min="-100" max="100" step="1" value="0" disabled>
+          <div class="slider-label"><label for="pan-y">Vertical position</label><output for="pan-y" id="pan-y-value">Centered</output></div><input id="pan-y" type="range" min="-100" max="100" step="1" value="0" disabled>
+          <button class="text-button" id="reset-crop" type="button" disabled>Reset crop</button>
+          <div class="field size-field"><label for="size-mm">Full marker width, in millimetres</label><div class="size-input"><input id="size-mm" type="number" min="25.4" max="150" step="0.1" value="38.1" inputmode="decimal"><span>mm</span></div><p class="input-note">38.1 mm equals 1.5 inches. Width includes the white border and label. Minimum 25.4 mm; maximum 150 mm.</p></div>
+        </div></details>
+      </section>
+      <section class="preview-column" aria-labelledby="preview-heading">
+        <div class="preview-card"><div class="preview-heading"><h2 id="preview-heading">Your marker</h2><span class="size-chip" id="size-chip">1.5 × 1.5 in</span></div>
+          <div class="preview-stage"><div class="paper"><canvas id="marker" width="450" height="450" aria-label="Marker preview. Choose a photo to create printable artwork."></canvas></div></div>
+          <div class="preview-footer"><span id="preview-name">Room Origin</span><span id="pixel-info">450 × 450 px · 300 dpi</span></div>
+        </div>
+        <div class="export-card"><h2>Save, print, scan</h2><button class="primary-button" id="save-marker" type="button" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Save for ARApp</button><p class="input-note">Import this marker file in ARApp’s Marker Library before scanning your new photo.</p><div class="download-row"><button id="save-png" class="secondary-button" type="button" disabled>Download PNG</button><button id="save-pdf" class="secondary-button" type="button" disabled>Download print PDF</button></div><p class="print-tip"><strong>Print at 100% or Actual Size.</strong> Turn off “Fit to page” and cut out the photo!</p><div class="export-status" id="export-status" role="status" aria-live="polite"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><span>ARApp Marker Maker</span><div class="footer-links"><a class="linkedin" href="https://www.linkedin.com/in/lelandhenrycts" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96C2 21.32 2.69 22 3.55 22h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"/></svg>Follow me on LinkedIn</a><a class="portfolio" href="https://www.lelandhenry.com" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" stroke="currentColor" stroke-width="1.8"/></svg>Visit my portfolio</a></div></footer>
+  <script type="module">
+/* Portable, dependency-free output helpers. All image processing stays in-browser. */
+const encoder = new TextEncoder();
+const PNG_SIGNATURE = new Uint8Array([137,80,78,71,13,10,26,10]);
+const MIN_MM = 25.4, MAX_MM = 150;
+function physicalMetrics(mm) {
+  const width = Number(mm);
+  if (!Number.isFinite(width) || width < MIN_MM || width > MAX_MM) throw new Error('Choose a marker width between 25.4 and 150 mm.');
+  return {mm: width, metres: width / 1000, inches: width / 25.4, points: width / 25.4 * 72, pixels: Math.ceil(width / 25.4 * 300 - 1e-9)};
+}
+function markerName(type, deviceIndex = 0) {
+  if (['RoomOrigin', 'User', 'Front'].includes(type)) return type;
+  if (type !== 'Dev' || !Number.isInteger(Number(deviceIndex)) || Number(deviceIndex) < 0 || Number(deviceIndex) > 31) throw new Error('Select a valid marker type and Dev ID.');
+  return 'Dev' + String(Number(deviceIndex)).padStart(2, '0');
+}
+function concatBytes(parts) {
+  const result = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
+  let offset = 0;
+  for (const part of parts) { result.set(part, offset); offset += part.length; }
+  return result;
+}
+function u32(value) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0,value); return b; }
+function crc32(bytes) {
+  let value = 0xffffffff;
+  for (const byte of bytes) { value ^= byte; for (let n = 0; n < 8; n++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0); }
+  return (value ^ 0xffffffff) >>> 0;
+}
+function chunk(name, data) { const payload = concatBytes([encoder.encode(name), data]); return concatBytes([u32(data.length), payload, u32(crc32(payload))]); }
+function pngDimensions(bytes) {
+  if (!(bytes instanceof Uint8Array) || bytes.length < 33 || PNG_SIGNATURE.some((b,i) => bytes[i] !== b) || String.fromCharCode(...bytes.slice(12,16)) !== 'IHDR') throw new Error('The marker image is not a valid PNG.');
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return {width: view.getUint32(16), height: view.getUint32(20)};
+}
+function addPNGPrintSize(bytes, widthMm) {
+  const {width, height} = pngDimensions(bytes);
+  physicalMetrics(widthMm);
+  if (width !== height || width < 256 || width > 2400) throw new Error('The marker image must be square and between 256 and 2400 pixels.');
+  const pixelsPerMetre = Math.round(width / (widthMm / 1000));
+  const physical = chunk('pHYs', concatBytes([u32(pixelsPerMetre),u32(pixelsPerMetre),new Uint8Array([1])]));
+  const parts = [PNG_SIGNATURE]; let cursor = 8; let ended = false;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  while (cursor + 12 <= bytes.length) {
+    const len = view.getUint32(cursor), end = cursor + 12 + len;
+    if (end > bytes.length) throw new Error('The marker PNG is incomplete.');
+    const name = String.fromCharCode(...bytes.slice(cursor + 4, cursor + 8));
+    if (name !== 'pHYs') parts.push(bytes.slice(cursor, end));
+    if (name === 'IHDR') parts.push(physical);
+    cursor = end;
+    if (name === 'IEND') { ended = true; break; }
+  }
+  if (!ended) throw new Error('The marker PNG is incomplete.');
+  return concatBytes(parts);
+}
+/** Lossless RGB image, with one PDF page at the exact physical marker dimensions. */
+function makePDF(rgbBytes, pixelWidth, pixelHeight, widthMm) {
+  const {points} = physicalMetrics(widthMm);
+  if (!(rgbBytes instanceof Uint8Array) || !Number.isInteger(pixelWidth) || pixelWidth !== pixelHeight || pixelWidth < 256 || pixelWidth > 2400 || rgbBytes.length !== pixelWidth * pixelHeight * 3) throw new Error('The PDF needs a complete square RGB marker.');
+  const side = Number(points.toFixed(6));
+  const content = encoder.encode(`q\n${side} 0 0 ${side} 0 0 cm\n/Marker Do\nQ\n`);
+  const objects = [
+    encoder.encode('<< /Type /Catalog /Pages 2 0 R >>'),
+    encoder.encode('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'),
+    encoder.encode(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${side} ${side}] /Resources << /XObject << /Marker 4 0 R >> >> /Contents 5 0 R >>`),
+    concatBytes([encoder.encode(`<< /Type /XObject /Subtype /Image /Width ${pixelWidth} /Height ${pixelHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length ${rgbBytes.length} >>\nstream\n`),rgbBytes,encoder.encode('\nendstream')]),
+    concatBytes([encoder.encode(`<< /Length ${content.length} >>\nstream\n`),content,encoder.encode('endstream')]),
+  ];
+  const parts = [encoder.encode('%PDF-1.4\n'), new Uint8Array([37,226,227,207,211,10])];
+  const offsets = [0]; let length = parts.reduce((s,b) => s+b.length,0);
+  objects.forEach((obj,i) => { offsets.push(length); const part=concatBytes([encoder.encode(`${i+1} 0 obj\n`),obj,encoder.encode('\nendobj\n')]); parts.push(part); length+=part.length; });
+  const xref = length;
+  parts.push(encoder.encode(`xref\n0 6\n0000000000 65535 f \n${offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`));
+  return concatBytes(parts);
+}
+function bytesToBase64(bytes) {
+  let value = ''; const block = 0x8000;
+  for (let i=0;i<bytes.length;i+=block) value += String.fromCharCode(...bytes.subarray(i,i+block));
+  return btoa(value);
+}
+async function createMarkerPack(pngBytes, {name, physicalWidthMm, userLabel = '', markerID}) {
+  if (!['RoomOrigin','User','Front'].includes(name) && !/^Dev(?:[0-2][0-9]|3[01])$/.test(name)) throw new Error('Invalid marker name.');
+  const dimensions = pngDimensions(pngBytes);
+  if (dimensions.width !== dimensions.height || dimensions.width < 256 || dimensions.width > 2400) throw new Error('Invalid marker image size.');
+  if (typeof userLabel !== 'string' || userLabel.length > 60) throw new Error('The label must be 60 characters or fewer.');
+  if (!globalThis.crypto?.subtle) throw new Error('Open this page using its secure HTTPS address to save a marker for ARApp.');
+  const id=markerID || crypto.randomUUID();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) throw new Error('Invalid marker identifier.');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',pngBytes))).map(b=>b.toString(16).padStart(2,'0')).join('');
+  const pack={schemaVersion:1,kind:'arappMarker',markerID:id,name,physicalWidthMeters:physicalMetrics(physicalWidthMm).metres,userLabel,imagePNGBase64:bytesToBase64(pngBytes),imageSHA256:hash,axes:'x-forward-y-left-z-up',printConvention:'horizontal',pixelWidth:dimensions.width,pixelHeight:dimensions.height};
+  if (encoder.encode(JSON.stringify(pack)).length > 12*1024*1024) throw new Error('This marker file is too large. Choose a smaller printed size and try again.');
+  return pack;
+}
+
+const byId=id=>document.getElementById(id);
+const canvas=byId('marker'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const photo=byId('photo'),size=byId('size-mm'),label=byId('user-label');
+const zoom=byId('zoom'),panX=byId('pan-x'),panY=byId('pan-y');
+const buttons=[byId('save-marker'),byId('save-png'),byId('save-pdf')];
+const labels={RoomOrigin:'Room Origin',User:'User',Front:'Front'};
+let source=null,loadToken=0,busy=false,markerID=null,pngCache=null,metrics=physicalMetrics(38.1),validSize=true;
+const selectedType=()=>document.querySelector('input[name="type"]:checked').value;
+const selectedName=()=>markerName(selectedType());
+function message(text='',isError=false){const box=byId('message');box.textContent=text;box.className='message'+(isError?' error':'');box.hidden=!text;}
+function status(text='',isError=false){const box=byId('export-status');box.textContent=text;box.classList.toggle('error',isError);}
+function invalidate(){pngCache=null;markerID=null;status();}
+function updateButtons(){buttons.forEach(button=>button.disabled=!source||!validSize||busy);[zoom,panX,panY,byId('reset-crop')].forEach(control=>control.disabled=!source||busy);[photo,size,label,...document.querySelectorAll('input[name="type"]')].forEach(control=>control.disabled=busy);}
+function update(){
+  invalidate();
+  try{metrics=physicalMetrics(size.value);validSize=true;size.removeAttribute('aria-invalid');if(byId('message').textContent==='Choose a marker width between 25.4 and 150 mm.')message();}
+  catch{validSize=false;size.setAttribute('aria-invalid','true');}
+  const type=selectedType();
+  byId('preview-name').textContent=labels[type];
+  byId('size-chip').textContent=validSize?`${Number(metrics.inches.toFixed(2))} × ${Number(metrics.inches.toFixed(2))} in`:'Check print size';
+  byId('pixel-info').textContent=validSize?`${metrics.pixels} × ${metrics.pixels} px · 300 dpi`:'25.4 to 150 mm';
+  byId('zoom-value').textContent=Number(zoom.value).toFixed(2)+'×';
+  byId('pan-x-value').textContent=Number(panX.value)===0?'Centered':`${Math.abs(Number(panX.value))}% ${Number(panX.value)<0?'left':'right'}`;
+  byId('pan-y-value').textContent=Number(panY.value)===0?'Centered':`${Math.abs(Number(panY.value))}% ${Number(panY.value)<0?'up':'down'}`;
+  paint();updateButtons();
+}
+function arrow(x,y,tx,ty,color,s){
+  const angle=Math.atan2(ty-y,tx-x),head=s*.023;
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(const [stroke,width]of[['#fff',s*.017],[color,s*.007]]){
+    ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);ctx.moveTo(tx-head*Math.cos(angle-.57),ty-head*Math.sin(angle-.57));ctx.lineTo(tx,ty);ctx.lineTo(tx-head*Math.cos(angle+.57),ty-head*Math.sin(angle+.57));ctx.stroke();
+  }
+}
+function outlinedText(text,x,y,color,s,align='center'){
+  ctx.font=`700 ${s*.041}px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle='#fff';ctx.lineWidth=s*.011;ctx.strokeText(text,x,y);ctx.fillStyle=color;ctx.fillText(text,x,y);
+}
+function paint(){
+  const s=validSize?metrics.pixels:450;canvas.width=s;canvas.height=s;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,s,s);
+  const margin=s*.034,top=s*.096,bottom=s*.891,areaW=s-2*margin,areaH=bottom-top;
+  if(source){
+    const scale=Math.max(areaW/source.width,areaH/source.height)*Number(zoom.value);
+    const w=source.width*scale,h=source.height*scale;
+    const x=margin+(areaW-w)/2-(w-areaW)/2*Number(panX.value)/100;
+    const y=top+(areaH-h)/2-(h-areaH)/2*Number(panY.value)/100;
+    ctx.save();ctx.beginPath();ctx.rect(margin,top,areaW,areaH);ctx.clip();ctx.drawImage(source,x,y,w,h);ctx.restore();
+  }else{
+    ctx.fillStyle='#eff5f7';ctx.fillRect(margin,top,areaW,areaH);
+    ctx.strokeStyle='#c9dce3';ctx.lineWidth=s*.004;
+    for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(margin+i*areaW/5,top);ctx.lineTo(margin+i*areaW/5,bottom);ctx.stroke();ctx.beginPath();ctx.moveTo(margin,top+i*areaH/5);ctx.lineTo(s-margin,top+i*areaH/5);ctx.stroke();}
+    ctx.fillStyle='#6b8a96';ctx.font=`500 ${s*.038}px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`;ctx.textAlign='center';ctx.fillText('Your photo goes here',s/2,s*.73);
+  }
+  ctx.fillStyle='#10242a';ctx.font=`700 ${s*.043}px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('ARApp',margin,s*.052);
+  ctx.textAlign='right';ctx.font=`500 ${s*.026}px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`;ctx.fillText(`${Number(metrics.mm.toFixed(2))} mm`,s-margin,s*.052);
+  const x=s/2,y=s/2;
+  arrow(x,y,x,y-s*.115,'#d52e38',s);arrow(x,y,x-s*.115,y,'#007b50',s);
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,s*.013,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10242a';ctx.beginPath();ctx.arc(x,y,s*.006,0,Math.PI*2);ctx.fill();
+  outlinedText('+X',x,y-s*.158,'#c12630',s);outlinedText('+Y',x-s*.165,y,'#006e47',s);outlinedText('0,0',x+s*.042,y+s*.046,'#10242a',s,'left');
+  const type=selectedType();ctx.fillStyle='#10242a';ctx.font=`700 ${s*.057}px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(labels[type],s/2,s*.949,s*.9);
+  canvas.setAttribute('aria-label',source?`${labels[type]} marker preview. X points toward the top, Y points left, and the origin is at the center.`:'Marker preview. Choose a photo to create printable artwork.');
+}
+async function decodeImage(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const image=new Image();image.decoding='async';image.src=url;await image.decode();
+    if(!image.naturalWidth||!image.naturalHeight)throw new Error('This photo has no readable image dimensions.');
+    if(image.naturalWidth*image.naturalHeight>60_000_000)throw new Error('This photo is too large to edit safely. Save a smaller copy, up to 60 megapixels.');
+    // Browser decoding applies EXIF orientation before drawing. A bounded canvas
+    // avoids retaining a full-resolution phone photo during every slider change.
+    const scale=Math.min(1,2400/Math.max(image.naturalWidth,image.naturalHeight));
+    const result=document.createElement('canvas');result.width=Math.round(image.naturalWidth*scale);result.height=Math.round(image.naturalHeight*scale);
+    result.getContext('2d').drawImage(image,0,0,result.width,result.height);
+    return result;
+  }finally{URL.revokeObjectURL(url);}
+}
+async function loadPhoto(file){
+  if(!file||busy)return;
+  const token=++loadToken;source=null;invalidate();updateButtons();paint();message();
+  if(file.size>20*1024*1024){message('Choose a photo under 20 MB. Save a smaller JPEG copy and try again.',true);return;}
+  const allowed=['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type)&&!(!file.type&&/\.(jpe?g|png|webp)$/i.test(file.name))){message('Please use JPG, PNG or WebP. For an HEIC photo, export or share it as a JPEG first.',true);return;}
+  byId('upload-title').textContent='Opening your photo…';
+  try{
+    const decoded=await decodeImage(file);if(token!==loadToken)return;
+    source=decoded;zoom.value='1';panX.value='0';panY.value='0';
+    byId('upload-title').textContent='Change photo';byId('upload-copy').textContent=file.name;
+    if(Math.min(source.width,source.height)<450)message('This photo is small. A sharper image will print better, especially at larger sizes. ARApp will check tracking suitability when you import it.');
+    update();
+  }catch(error){if(token!==loadToken)return;byId('upload-title').textContent='Choose a photo';byId('upload-copy').textContent='JPG, PNG or WebP · up to 20 MB';message(error.message?.includes('60 megapixels')?error.message:'This image could not be opened. Try saving a JPG or PNG copy, then choose it again.',true);updateButtons();}
+}
+function canvasBlob(){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Your browser could not save this image. Try a smaller print size.')),'image/png'));}
+async function markerPNG(){if(!pngCache)pngCache=addPNGPrintSize(new Uint8Array(await (await canvasBlob()).arrayBuffer()),metrics.mm);return pngCache;}
+function saveBytes(bytes,name,type){
+  const blob=new Blob([bytes],{type}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;link.style.display='none';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60_000);
+}
+async function exportMarker(kind){
+  if(!source||busy)return;
+  if(!validSize){message('Choose a marker width between 25.4 and 150 mm.',true);return;}
+  busy=true;updateButtons();status('Preparing your file…');
+  const name=selectedName(),stem=`ARApp_${name}_${Number(metrics.mm.toFixed(2))}mm`;
+  try{
+    if(kind==='png'){saveBytes(await markerPNG(),stem+'.png','image/png');status('PNG ready. Print the complete square at '+Number(metrics.mm.toFixed(2))+' mm wide.');}
+    else if(kind==='pdf'){
+      const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data,rgb=new Uint8Array(canvas.width*canvas.height*3);
+      for(let i=0,j=0;i<rgba.length;i+=4){rgb[j++]=rgba[i];rgb[j++]=rgba[i+1];rgb[j++]=rgba[i+2];}
+      saveBytes(makePDF(rgb,canvas.width,canvas.height,metrics.mm),stem+'.pdf','application/pdf');status('Print PDF ready. Select Actual Size or 100%, and turn off Fit to page.');
+    }else{
+      if(!markerID)markerID=crypto.randomUUID();
+      const pack=await createMarkerPack(await markerPNG(),{name,physicalWidthMm:metrics.mm,userLabel:label.value.trim(),markerID});
+      saveBytes(new TextEncoder().encode(JSON.stringify(pack)),stem+'.arappmarker','application/json');status('Marker file ready. Save it to Files, then open ARApp, More, Marker Library, Import Marker.');
+    }
+  }catch(error){status(error.message||'The file could not be saved. Please try again.',true);}
+  finally{busy=false;updateButtons();}
+}
+photo.addEventListener('change',()=>loadPhoto(photo.files?.[0]));
+const dropZone=byId('upload-zone');
+for(const name of ['dragenter','dragover'])dropZone.addEventListener(name,event=>{event.preventDefault();dropZone.classList.add('drag-over');});
+for(const name of ['dragleave','drop'])dropZone.addEventListener(name,event=>{event.preventDefault();dropZone.classList.remove('drag-over');});
+dropZone.addEventListener('drop',event=>loadPhoto(event.dataTransfer.files?.[0]));
+for(const input of document.querySelectorAll('input[name="type"]'))input.addEventListener('change',update);
+for(const input of [label,zoom,panX,panY,size])input.addEventListener('input',update);
+size.addEventListener('blur',()=>{if(!validSize)message('Choose a marker width between 25.4 and 150 mm.',true);});
+byId('reset-crop').addEventListener('click',()=>{zoom.value='1';panX.value='0';panY.value='0';update();});
+byId('save-marker').addEventListener('click',()=>exportMarker('marker'));
+byId('save-png').addEventListener('click',()=>exportMarker('png'));
+byId('save-pdf').addEventListener('click',()=>exportMarker('pdf'));
+update();
+
+</script>
+</body>
+</html>
